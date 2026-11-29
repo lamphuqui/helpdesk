@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IT Helpdesk Specialist | Portfolio</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:#0a0e1a;color:#e6edf3;
+    overflow-x:hidden;line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+
+  #bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:.5}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;width:100%;
+    padding:15px 40px;
+    background:rgba(10,14,26,.75);backdrop-filter:blur(10px);
+    z-index:100;display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid rgba(0,229,255,.15);
+  }
+  .logo{
+    font-weight:700;font-size:1.2rem;
+    background:linear-gradient(90deg,#00e5ff,#7c4dff);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  nav ul{display:flex;gap:25px;list-style:none}
+  nav ul li a{position:relative;font-size:.95rem;transition:.3s}
+  nav ul li a:hover{color:#00e5ff}
+  nav ul li a::after{
+    content:'';position:absolute;left:0;bottom:-5px;
+    width:0;height:2px;background:#00e5ff;transition:.3s;
+  }
+  nav ul li a:hover::after{width:100%}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    text-align:center;padding:120px 20px 40px;position:relative;
+  }
+
+  /* ---------- AVATAR ---------- */
+  .avatar-wrap{
+    position:relative;width:180px;height:180px;margin-bottom:25px;
+  }
+  .avatar-ring{
+    position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,#00e5ff,#7c4dff,#ff4081,#00e5ff);
+    animation:spin 6s linear infinite;
+    padding:4px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar-ring::before{
+    content:'';position:absolute;inset:4px;border-radius:50%;
+    background:#0a0e1a;
+  }
+  .avatar-inner{
+    position:absolute;inset:10px;border-radius:50%;
+    background:linear-gradient(135deg,#1a2140,#0f1530);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;z-index:2;
+    box-shadow:inset 0 0 30px rgba(0,229,255,.2);
+  }
+  .avatar-inner svg{width:65%;height:65%;filter:drop-shadow(0 0 10px rgba(0,229,255,.5))}
+  .avatar-pulse{
+    position:absolute;inset:-10px;border-radius:50%;
+    border:2px solid rgba(0,229,255,.4);
+    animation:avatarPulse 2.5s ease-out infinite;
+  }
+  .avatar-pulse:nth-child(2){animation-delay:1.25s}
+  @keyframes avatarPulse{
+    0%{transform:scale(.9);opacity:1}
+    100%{transform:scale(1.4);opacity:0}
+  }
+  .avatar-status{
+    position:absolute;bottom:10px;right:10px;z-index:3;
+    width:26px;height:26px;border-radius:50%;
+    background:#00ff88;border:3px solid #0a0e1a;
+    box-shadow:0 0 15px #00ff88;
+    animation:statusBlink 2s infinite;
+  }
+  @keyframes statusBlink{
+    0%,100%{box-shadow:0 0 15px #00ff88}
+    50%{box-shadow:0 0 25px #00ff88,0 0 5px #00ff88 inset}
+  }
+
+  .hero .badge{
+    display:inline-block;padding:6px 16px;
+    border:1px solid #00e5ff;border-radius:20px;
+    color:#00e5ff;font-size:.85rem;margin-bottom:20px;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.5)}
+    50%{box-shadow:0 0 0 12px rgba(0,229,255,0)}
+  }
+  .hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin-bottom:15px}
+  .hero h1 .gradient{
+    background:linear-gradient(90deg,#00e5ff,#7c4dff,#ff4081);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-size:200% auto;animation:shine 4s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+  .typed{font-size:clamp(1rem,2.5vw,1.4rem);color:#8b97a8;min-height:2em}
+  .typed .cursor{
+    display:inline-block;width:3px;background:#00e5ff;
+    animation:blink 1s infinite;margin-left:2px;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  .stats{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+  .stat{text-align:center}
+  .stat .num{
+    font-size:2.2rem;font-weight:700;
+    background:linear-gradient(90deg,#00e5ff,#7c4dff);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .stat .lbl{font-size:.85rem;color:#8b97a8}
+
+  /* SECTION */
+  section{padding:80px 40px;max-width:1200px;margin:0 auto;position:relative}
+  .section-title{
+    font-size:2rem;font-weight:700;margin-bottom:10px;
+    display:flex;align-items:center;gap:15px;
+  }
+  .section-title::before{
+    content:'';width:40px;height:3px;
+    background:linear-gradient(90deg,#00e5ff,#7c4dff);
+  }
+  .section-sub{color:#8b97a8;margin-bottom:40px;font-size:1rem}
+
+  /* SUMMARY */
+  .summary-card{
+    background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(124,77,255,.08));
+    border:1px solid rgba(0,229,255,.2);
+    border-radius:16px;padding:30px;position:relative;overflow:hidden;
+  }
+  .summary-card::before{
+    content:'';position:absolute;top:-50%;left:-50%;
+    width:200%;height:200%;
+    background:conic-gradient(from 0deg,transparent,#00e5ff,transparent 30%);
+    animation:rotate 8s linear infinite;opacity:.1;
+  }
+  @keyframes rotate{to{transform:rotate(360deg)}}
+  .summary-card p{position:relative;z-index:1;color:#c9d1d9}
+
+  /* ---------- KEYWORDS / TECH STACK ---------- */
+  .kw-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+  .kw-group{
+    background:rgba(22,27,44,.5);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;padding:22px;
+    transition:.4s;
+  }
+  .kw-group:hover{
+    border-color:rgba(0,229,255,.3);
+    background:rgba(22,27,44,.8);
+  }
+  .kw-group h4{
+    display:flex;align-items:center;gap:10px;
+    font-size:1rem;margin-bottom:15px;color:#fff;
+  }
+  .kw-group h4 .emoji{
+    width:32px;height:32px;border-radius:8px;
+    background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(124,77,255,.2));
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  }
+  .kw-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .kw-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px;
+    background:rgba(0,229,255,.08);
+    border:1px solid rgba(0,229,255,.2);
+    border-radius:20px;
+    font-size:.82rem;color:#c9d1d9;
+    cursor:default;transition:.3s;
+    position:relative;overflow:hidden;
+  }
+  .kw-tag::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(0,229,255,.3),transparent);
+    transform:translateX(-100%);transition:.5s;
+  }
+  .kw-tag:hover::before{transform:translateX(100%)}
+  .kw-tag:hover{
+    background:rgba(0,229,255,.18);
+    color:#fff;transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,229,255,.2);
+    border-color:#00e5ff;
+  }
+  .kw-tag .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#00e5ff;box-shadow:0 0 6px #00e5ff;
+  }
+  /* Color variations per group */
+  .kw-group[data-color="purple"] .kw-tag{
+    background:rgba(124,77,255,.08);border-color:rgba(124,77,255,.25);
+  }
+  .kw-group[data-color="purple"] .kw-tag:hover{
+    background:rgba(124,77,255,.2);border-color:#7c4dff;
+    box-shadow:0 5px 15px rgba(124,77,255,.25);
+  }
+  .kw-group[data-color="purple"] .kw-tag .dot{background:#7c4dff;box-shadow:0 0 6px #7c4dff}
+
+  .kw-group[data-color="pink"] .kw-tag{
+    background:rgba(255,64,129,.08);border-color:rgba(255,64,129,.25);
+  }
+  .kw-group[data-color="pink"] .kw-tag:hover{
+    background:rgba(255,64,129,.2);border-color:#ff4081;
+    box-shadow:0 5px 15px rgba(255,64,129,.25);
+  }
+  .kw-group[data-color="pink"] .kw-tag .dot{background:#ff4081;box-shadow:0 0 6px #ff4081}
+
+  .kw-group[data-color="green"] .kw-tag{
+    background:rgba(0,255,136,.08);border-color:rgba(0,255,136,.25);
+  }
+  .kw-group[data-color="green"] .kw-tag:hover{
+    background:rgba(0,255,136,.18);border-color:#00ff88;
+    box-shadow:0 5px 15px rgba(0,255,136,.25);
+  }
+  .kw-group[data-color="green"] .kw-tag .dot{background:#00ff88;box-shadow:0 0 6px #00ff88}
+
+  .kw-group[data-color="orange"] .kw-tag{
+    background:rgba(255,152,0,.08);border-color:rgba(255,152,0,.25);
+  }
+  .kw-group[data-color="orange"] .kw-tag:hover{
+    background:rgba(255,152,0,.18);border-color:#ff9800;
+    box-shadow:0 5px 15px rgba(255,152,0,.25);
+  }
+  .kw-group[data-color="orange"] .kw-tag .dot{background:#ff9800;box-shadow:0 0 6px #ff9800}
+
+  .kw-group[data-color="yellow"] .kw-tag{
+    background:rgba(255,214,0,.08);border-color:rgba(255,214,0,.25);
+  }
+  .kw-group[data-color="yellow"] .kw-tag:hover{
+    background:rgba(255,214,0,.18);border-color:#ffd600;
+    box-shadow:0 5px 15px rgba(255,214,0,.25);
+  }
+  .kw-group[data-color="yellow"] .kw-tag .dot{background:#ffd600;box-shadow:0 0 6px #ffd600}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .skill-card{
+    background:rgba(22,27,44,.7);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;padding:25px;
+    transition:.4s;position:relative;overflow:hidden;cursor:pointer;
+  }
+  .skill-card::before{
+    content:'';position:absolute;top:0;left:-100%;
+    width:100%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(0,229,255,.1),transparent);
+    transition:.6s;
+  }
+  .skill-card:hover::before{left:100%}
+  .skill-card:hover{
+    transform:translateY(-8px);border-color:#00e5ff;
+    box-shadow:0 15px 40px rgba(0,229,255,.15);
+  }
+  .skill-icon{
+    width:50px;height:50px;border-radius:12px;
+    background:linear-gradient(135deg,#00e5ff,#7c4dff);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:15px;font-size:1.5rem;
+  }
+  .skill-card h3{font-size:1.1rem;margin-bottom:10px;color:#fff}
+  .skill-card p{font-size:.9rem;color:#8b97a8}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:40px}
+  .timeline::before{
+    content:'';position:absolute;left:15px;top:0;bottom:0;
+    width:2px;background:linear-gradient(180deg,#00e5ff,#7c4dff);
+  }
+  .tl-item{
+    position:relative;margin-bottom:40px;
+    background:rgba(22,27,44,.6);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;padding:25px;transition:.4s;
+  }
+  .tl-item:hover{
+    border-color:#7c4dff;transform:translateX(10px);
+    box-shadow:-5px 5px 30px rgba(124,77,255,.2);
+  }
+  .tl-item::before{
+    content:'';position:absolute;left:-33px;top:28px;
+    width:16px;height:16px;border-radius:50%;
+    background:#0a0e1a;border:3px solid #00e5ff;
+    box-shadow:0 0 15px #00e5ff;
+  }
+  .tl-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:10px;margin-bottom:12px;
+  }
+  .tl-head h3{font-size:1.15rem;color:#fff}
+  .tl-head .company{color:#00e5ff;font-size:.95rem;margin-top:4px}
+  .tl-head .period{
+    background:rgba(0,229,255,.1);color:#00e5ff;
+    padding:4px 12px;border-radius:20px;font-size:.8rem;
+    border:1px solid rgba(0,229,255,.3);
+  }
+  .tl-item ul{list-style:none;margin-top:10px}
+  .tl-item ul li{
+    position:relative;padding-left:22px;margin-bottom:8px;
+    font-size:.92rem;color:#c9d1d9;
+  }
+  .tl-item ul li::before{
+    content:'▹';position:absolute;left:0;color:#00e5ff;font-weight:bold;
+  }
+
+  .reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+  .reveal.active{opacity:1;transform:translateY(0)}
+
+  footer{
+    text-align:center;padding:30px;
+    border-top:1px solid rgba(0,229,255,.15);
+    color:#8b97a8;font-size:.9rem;
+  }
+  footer .heart{color:#ff4081;animation:beat 1.5s infinite;display:inline-block}
+  @keyframes beat{50%{transform:scale(1.3)}}
+
+  @media(max-width:768px){
+    nav{padding:12px 20px}
+    nav ul{gap:15px}
+    nav ul li a{font-size:.85rem}
+    section{padding:60px 20px}
+    .timeline{padding-left:30px}
+    .tl-item::before{left:-23px}
+    .avatar-wrap{width:150px;height:150px}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>
+  <div class="logo">&lt;/ IT.Helpdesk &gt;</div>
+  <ul>
+    <li><a href="#summary">Tóm tắt</a></li>
+    <li><a href="#keywords">Keywords</a></li>
+    <li><a href="#skills">Kỹ năng</a></li>
+    <li><a href="#experience">Kinh nghiệm</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <!-- AVATAR -->
+  <div class="avatar-wrap reveal">
+    <div class="avatar-pulse"></div>
+    <div class="avatar-pulse"></div>
+    <div class="avatar-ring"></div>
+    <div class="avatar-inner">
+      <!-- SVG IT Support Icon -->
+      <img src="https://lamphuqui.github.io/portfolio/img/avatar.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+    </div>
+    <div class="avatar-status" title="Online"></div>
+  </div>
+
+  <span class="badge">● Available for opportunities</span>
+  <h1>IT Helpdesk <span class="gradient">Specialist</span></h1>
+  <div class="typed">
+    <span id="typedText"></span><span class="cursor">&nbsp;</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">Năm kinh nghiệm</div></div>
+    <div class="stat"><div class="num" data-count="99">0</div><div class="lbl">% Uptime hệ thống</div></div>
+    <div class="stat"><div class="num" data-count="100">0</div><div class="lbl">+ Điểm bán hỗ trợ</div></div>
+    <div class="stat"><div class="num" data-count="24">0</div><div class="lbl">/7 Monitoring</div></div>
+  </div>
+</header>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title reveal">Tóm tắt</h2>
+  <p class="section-sub reveal">Tổng quan về hành trình & năng lực chuyên môn</p>
+  <div class="summary-card reveal">
+    <p>Chuyên viên IT Helpdesk với <b>9 năm kinh nghiệm</b> trực tiếp vận hành, hỗ trợ người dùng và triển khai hạ tầng CNTT cho các chuỗi bán lẻ, siêu thị và kho vận (<b>WinMart, WinMart+, Supra</b>). Thế mạnh toàn diện từ setup hệ thống mạng LAN/WiFi, Router/Switch, Firewall, hệ thống POS, camera giám sát đến hỗ trợ người dùng đa kênh đáp ứng cam kết SLA, quản trị tài khoản Active Directory và bảo mật đầu cuối.</p>
+    <br>
+    <p>Nổi bật với năng lực <b>giám sát chủ động</b> (PRTG, Zabbix) và <b>tự động hóa cảnh báo sự cố thời gian thực</b> qua bot Telegram/Discord, giúp duy trì độ ổn định hệ thống mạng đạt <b>99,9%</b>, tối ưu quy trình bảo trì và giảm thiểu tối đa gián đoạn vận hành.</p>
+  </div>
+</section>
+
+<!-- KEYWORDS / TECH STACK -->
+<section id="keywords">
+  <h2 class="section-title reveal">Tech Stack & Keywords</h2>
+  <p class="section-sub reveal">Các từ khóa công nghệ & công cụ tôi sử dụng hàng ngày</p>
+
+  <div class="kw-groups">
+
+    <div class="kw-group reveal">
+      <h4><span class="emoji">🌐</span> Networking</h4>
+      <div class="kw-tags">
+        <span class="kw-tag"><span class="dot"></span>LAN / WAN</span>
+        <span class="kw-tag"><span class="dot"></span>WiFi Marketing</span>
+        <span class="kw-tag"><span class="dot"></span>Router</span>
+        <span class="kw-tag"><span class="dot"></span>Switch</span>
+        <span class="kw-tag"><span class="dot"></span>Firewall</span>
+        <span class="kw-tag"><span class="dot"></span>TCP/IP</span>
+        <span class="kw-tag"><span class="dot"></span>DNS / DHCP</span>
+        <span class="kw-tag"><span class="dot"></span>VLAN</span>
+        <span class="kw-tag"><span class="dot"></span>ISP Management</span>
+      </div>
+    </div>
+
+    <div class="kw-group reveal" data-color="purple">
+      <h4><span class="emoji">💻</span> Systems & OS</h4>
+      <div class="kw-tags">
+        <span class="kw-tag"><span class="dot"></span>Windows 10 / 11</span>
+        <span class="kw-tag"><span class="dot"></span>Active Directory</span>
+        <span class="kw-tag"><span class="dot"></span>Microsoft 365</span>
+        <span class="kw-tag"><span class="dot"></span>Outlook</span>
+        <span class="kw-tag"><span class="dot"></span>Group Policy</span>
+        <span class="kw-tag"><span class="dot"></span>File Sharing</span>
+        <span class="kw-tag"><span class="dot"></span>Windows Update</span>
+      </div>
+    </div>
+
+    <div class="kw-group reveal" data-color="pink">
+      <h4><span class="emoji">🔧</span> Tools & Platforms</h4>
+      <div class="kw-tags">
+        <span class="kw-tag"><span class="dot"></span>ServiceDesk Plus</span>
+        <span class="kw-tag"><span class="dot"></span>PRTG</span>
+        <span class="kw-tag"><span class="dot"></span>Zabbix</span>
+        <span class="kw-tag"><span class="dot"></span>UltraViewer</span>
+        <span class="kw-tag"><span class="dot"></span>AnyDesk</span>
+        <span class="kw-tag"><span class="dot"></span>TeamViewer</span>
+        <span class="kw-tag"><span class="dot"></span>Zalo</span>
+      </div>
+    </div>
+
+    <div class="kw-group reveal" data-color="green">
+      <h4><span class="emoji">🖨️</span> Hardware & Retail</h4>
+      <div class="kw-tags">
+        <span class="kw-tag"><span class="dot"></span>POS Terminal</span>
+        <span class="kw-tag"><span class="dot"></span>PDA / Picking</span>
+        <span class="kw-tag"><span class="dot"></span>Barcode Scanner</span>
+        <span class="kw-tag"><span class="dot"></span>Thermal Printer</span>
+        <span class="kw-tag"><span class="dot"></span>CCTV / DVR / NVR</span>
+        <span class="kw-tag"><span class="dot"></span>Electronic Scale</span>
+        <span class="kw-tag"><span class="dot"></span>Rack Cabinet</span>
+        <span class="kw-tag"><span class="dot"></span>UPS</span>
+      </div>
+    </div>
+
+    <div class="kw-group reveal" data-color="orange">
+      <h4><span class="emoji">🤖</span> Automation & Bots</h4>
+      <div class="kw-tags">
+        <span class="kw-tag"><span class="dot"></span>Telegram Bot API</span>
+        <span class="kw-tag"><span class="dot"></span>Discord Bot</span>
+        <span class="kw-tag"><span class="dot"></span>PowerShell</span>
+        <span class="kw-tag"><span class="dot"></span>Bash Script</span>
+        <span class="kw-tag"><span class="dot"></span>Webhook</span>
+        <span class="kw-tag"><span class="dot"></span>SNMP</span>
+        <span class="kw-tag"><span class="dot"></span>Ping Monitor</span>
+      </div>
+    </div>
+
+    <div class="kw-group reveal" data-color="yellow">
+      <h4><span class="emoji">🔒</span> Security & Process</h4>
+      <div class="kw-tags">
+        <span class="kw-tag"><span class="dot"></span>Antivirus / EDR</span>
+        <span class="kw-tag"><span class="dot"></span>Endpoint Protection</span>
+        <span class="kw-tag"><span class="dot"></span>IT Policy</span>
+        <span class="kw-tag"><span class="dot"></span>SLA Management</span>
+        <span class="kw-tag"><span class="dot"></span>ITIL</span>
+        <span class="kw-tag"><span class="dot"></span>Asset Management</span>
+        <span class="kw-tag"><span class="dot"></span>Backup & Recovery</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title reveal">Điểm nổi bật kỹ năng</h2>
+  <p class="section-sub reveal">Năng lực toàn diện từ hạ tầng đến vận hành & tự động hóa</p>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎧</div>
+      <h3>Hỗ trợ người dùng & Dịch vụ IT</h3>
+      <p>Tiếp nhận xử lý sự cố qua điện thoại, email, ticket (ServiceDesk Plus), UltraViewer/AnyDesk/Zalo và trực tiếp; đảm bảo tiến độ SLA; hướng dẫn nhân viên cửa hàng/kho sử dụng phần mềm, thiết bị.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🖥️</div>
+      <h3>Thiết bị đầu cuối & Chuyên dụng</h3>
+      <p>PC/Laptop, máy POS, cân điện tử, máy quét mã vạch, máy in nhiệt/văn phòng, photocopy, máy chiếu, scanner; lắp đặt, thay thế linh kiện (CPU, RAM, HDD, NIC, màn hình...); quản lý bàn giao, thu hồi, kiểm kê, bảo hành.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <h3>Mạng & An toàn thông tin</h3>
+      <p>Triển khai & giám sát LAN, WiFi Marketing (phủ sóng siêu thị/kho), Router, Switch; xử lý IP, DNS, DHCP; cấu hình Firewall, Antivirus và tuân thủ chính sách ATTT.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">👤</div>
+      <h3>Hệ thống máy trạm & Tài khoản</h3>
+      <p>Cài đặt, cấu hình, vá lỗi Windows 10/11, Office/Outlook; quản trị tài khoản người dùng, phân quyền thư mục chia sẻ và dịch vụ trên Active Directory.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏪</div>
+      <h3>Setup Chuỗi Cửa hàng & Kho bãi</h3>
+      <p>Làm việc với ISP khảo sát kéo kênh; lắp đặt, cấu hình đồng bộ mạng, tủ rack, WiFi marketing, quầy POS, thiết bị kho vận (PDA, máy in tem/bill) và camera giám sát trước ngày khai trương.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤖</div>
+      <h3>Tự động hóa & Bot Cảnh báo</h3>
+      <p>Xây dựng bot Telegram/Discord giám sát đường truyền, Router/Switch/Firewall, máy chủ, đầu ghi camera, POS tại các chi nhánh; gửi cảnh báo tức thời kèm định danh điểm bán giúp phản ứng nhanh trước khi user báo lỗi.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title reveal">Kinh nghiệm làm việc</h2>
+  <p class="section-sub reveal">Hành trình 9 năm gắn bó với hệ thống bán lẻ hàng đầu Việt Nam</p>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-head">
+        <div>
+          <h3>Chuyên viên IT Helpdesk – Hệ thống WinCommerce, Supra, WinEco</h3>
+          <div class="company">The CrownX (TCX)</div>
+        </div>
+        <span class="period">2022 – Hiện tại</span>
+      </div>
+      <ul>
+        <li>Hỗ trợ người dùng đa kênh (ServiceDesk Plus, remote & onsite) cho WinMart+, WinMart, Supra, WinEco – đảm bảo SLA.</li>
+        <li>Quản trị thiết bị đầu cuối: Windows 10/11, Office, POS, PDA kiểm kho, máy in, scanner, camera; làm việc với NCC bảo hành/bảo trì.</li>
+        <li>Xây dựng & vận hành bot Telegram/Discord cảnh báo tức thời trạng thái đường truyền, thiết bị mạng, máy trạm – rút ngắn MTTR.</li>
+        <li>Quản trị Active Directory (tạo/khóa/mở khóa, reset mật khẩu, phân quyền share); triển khai Antivirus & tuân thủ ATTT.</li>
+        <li>Thống kê hiện trạng thiết bị, đề xuất tối ưu và biên soạn tài liệu hướng dẫn xử lý sự cố cho end-user.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-head">
+        <div>
+          <h3>Chuyên viên IT Helpdesk – Phụ trách hạ tầng khu vực Miền Tây</h3>
+          <div class="company">VinCommerce</div>
+        </div>
+        <span class="period">03/2018 – 2021</span>
+      </div>
+      <ul>
+        <li>Lập kế hoạch & trực tiếp triển khai hạ tầng CNTT cho điểm mở mới: phối hợp nhà thầu & ISP lắp đặt tủ rack, mạng, POS, camera.</li>
+        <li>Quản trị mạng LAN/WiFi, cấu hình Firewall, xử lý IP/DNS/DHCP – duy trì uptime hệ thống mạng <b>99,9%</b>.</li>
+        <li>Bảo trì định kỳ, cập nhật bản vá Windows & ứng dụng; quản lý cấp phát, thu hồi, kiểm kê thiết bị IT khu vực.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-head">
+        <div>
+          <h3>Chuyên viên IT Helpdesk khu vực Tỉnh</h3>
+          <div class="company">VinService</div>
+        </div>
+        <span class="period">05/2017 – 03/2018</span>
+      </div>
+      <ul>
+        <li>Hỗ trợ kỹ thuật trực tiếp & từ xa cho WinMart / WinMart+; tham gia khảo sát, lắp đặt thiết bị phục vụ mở mới & bảo trì.</li>
+        <li>Cấu hình & theo dõi cảnh báo trên PRTG, Zabbix – phát hiện sớm sự cố đường truyền, thiết bị mạng, camera.</li>
+        <li>Cài đặt ứng dụng nội bộ, xử lý sự cố Windows, máy in, thiết bị ngoại vi; hỗ trợ user sử dụng phần mềm bán hàng & văn phòng.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-head">
+        <div>
+          <h3>Giám sát IT / ALC Siêu thị</h3>
+          <div class="company">WinMart (VinMart)</div>
+        </div>
+        <span class="period">06/2015 – 05/2017</span>
+      </div>
+      <ul>
+        <li>Đảm bảo hệ thống CNTT siêu thị vận hành ổn định; xử lý nhanh sự cố POS, PC văn phòng, máy in, cân điện tử, thiết bị ngoại vi.</li>
+        <li>Thiết lập & duy trì mạng LAN/WiFi nội bộ; sửa chữa phần cứng (RAM, HDD, NIC, màn hình...) và cài đặt bản vá Windows.</li>
+        <li>Kiểm kê thiết bị CNTT định kỳ và báo cáo tình trạng vận hành cho quản lý trực tiếp.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 IT Helpdesk Portfolio · Crafted with <span class="heart">♥</span> and a lot of tickets resolved. Use Vibe Code</p>
+</footer>
+
+<script>
+/* PARTICLE BG */
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let w,h,particles=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+class P{
+  constructor(){
+    this.x=Math.random()*w;this.y=Math.random()*h;
+    this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;
+    this.r=Math.random()*1.8+.5;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0||this.x>w)this.vx*=-1;
+    if(this.y<0||this.y>h)this.vy*=-1;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle='#00e5ff';ctx.fill();
+  }
+}
+for(let i=0;i<80;i++)particles.push(new P());
+function connect(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(0,229,255,${1-d/120})`;
+        ctx.lineWidth=.5;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{p.update();p.draw()});
+  connect();
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* TYPING */
+const phrases=[
+  "9 năm kinh nghiệm IT Helpdesk",
+  "Setup hạ tầng chuỗi WinMart / WinMart+ / Supra",
+  "Monitoring PRTG, Zabbix & Bot Telegram/Discord",
+  "Uptime hệ thống mạng 99.9%",
+  "End-user Support · Active Directory · SLA"
+];
+const target=document.getElementById('typedText');
+let pi=0,ci=0,deleting=false;
+function type(){
+  const cur=phrases[pi];
+  if(!deleting){
+    target.textContent=cur.slice(0,++ci);
+    if(ci===cur.length){deleting=true;setTimeout(type,1600);return}
+  }else{
+    target.textContent=cur.slice(0,--ci);
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length}
+  }
+  setTimeout(type,deleting?35:70);
+}
+type();
+
+/* COUNT UP */
+function countUp(el){
+  const end=+el.dataset.count;
+  const dur=1500;const start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/dur,1);
+    el.textContent=Math.floor(p*end)+(end===99?'.9':'');
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('active');
+      if(e.target.classList.contains('stat'))countUp(e.target.querySelector('.num'));
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal, .stat').forEach(el=>io.observe(el));
+
+/* KEYWORD TAG STAGGER */
+const kwObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const tags=e.target.querySelectorAll('.kw-tag');
+      tags.forEach((t,i)=>{
+        t.style.opacity='0';
+        t.style.transform='translateY(10px) scale(.9)';
+        t.style.transition='all .4s ease';
+        setTimeout(()=>{
+          t.style.opacity='1';
+          t.style.transform='translateY(0) scale(1)';
+        },i*50);
+      });
+      kwObs.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.kw-group').forEach(g=>kwObs.observe(g));
+</script>
+</body>
+</html>
